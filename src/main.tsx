@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowUpRight, ArrowUp, Menu, X, Clock, MapPin, Phone, Instagram, Facebook } from 'lucide-react';
+import { Menu, X, Instagram, Facebook, Star } from 'lucide-react';
 import './styles.css';
+import './reviews.css';
 
 const img = (file: string) => `https://bills-restrobar.netlify.app/assets/img/${encodeURIComponent(file)}`;
 
@@ -32,7 +33,7 @@ const fmt = (mins: number) => `${String(Math.floor(mins / 60) % 24).padStart(2, 
 type Lang = 'pt' | 'en';
 const T = {
   pt: {
-    nav: [['about', 'Sobre'], ['highlights', 'Destaques'], ['testimonials', 'Testemunhos'], ['visit', 'Visite-nos']],
+    nav: [['about', 'Sobre'], ['highlights', 'Destaques'], ['menu', 'Menu'], ['testimonials', 'Testemunhos'], ['visit', 'Visite-nos']],
     book: 'Reservar mesa',
     openMenu: 'Abrir menu', closeMenu: 'Fechar menu',
     kicker: 'Restaurante e Bar em Braga',
@@ -54,6 +55,11 @@ const T = {
     rice: { tag: 'Especialidade da casa', name: 'Arroz Caramelizado', text: 'O nosso famoso arroz caramelizado é uma das especialidades mais pedidas. Ingredientes selecionados e um toque especial do chef, servido com carne no ponto.' },
     gin: { tag: 'Criação exclusiva', name: 'Imperium Gin', text: 'Um gin premium criado pelo fundador do Bills Restrobar. Destilado com botânicos de excelência para uma experiência fresca e única, ideal para começar a noite ou acompanhar os nossos pratos.' },
     seeFork: 'Ver no TheFork',
+    menuKicker: 'Menu',
+    menuTitle: 'Para petiscar e brindar.',
+    menuText: 'Entradas, sobremesas, cocktails, gins e muito mais.',
+    menuCats: { entradas: 'Entradas', kids: 'Menu kids', sobremesas: 'Sobremesas', cocktails: 'Cocktails', gins: 'Gin Tónico', sangrias: 'Sangrias', vinhos: 'Vinhos', champagne: 'Champagne', espumantes: 'Espumantes', cervejas: 'Cervejas & Sidras', vodkas: 'Vodka', whiskies: 'Whisky', licores: 'Licores & Aperitivos', shots: 'Shots', cafetaria: 'Cafetaria' },
+    menuNote: 'Preços em euros. Os preços podem ser alterados; confirme no restaurante.',
     revKicker: 'Testemunhos',
     revTitle: 'O que dizem de nós.',
     revMore: 'Ler mais avaliações no TheFork',
@@ -75,7 +81,7 @@ const T = {
     newTab: '(abre num novo separador)',
   },
   en: {
-    nav: [['about', 'About'], ['highlights', 'Highlights'], ['testimonials', 'Reviews'], ['visit', 'Visit us']],
+    nav: [['about', 'About'], ['highlights', 'Highlights'], ['menu', 'Menu'], ['testimonials', 'Reviews'], ['visit', 'Visit us']],
     book: 'Book a table',
     openMenu: 'Open menu', closeMenu: 'Close menu',
     kicker: 'Restaurant & bar in Braga',
@@ -97,6 +103,11 @@ const T = {
     rice: { tag: 'House speciality', name: 'Caramelised Rice', text: 'Our famous caramelised rice is one of the most-ordered specialities. Selected ingredients and a special touch from the chef, served with perfectly cooked meat.' },
     gin: { tag: 'Exclusive creation', name: 'Imperium Gin', text: 'A premium gin created by the founder of Bills Restrobar. Distilled with top botanicals for a fresh, unique experience: perfect to start the night or to pair with our dishes.' },
     seeFork: 'See on TheFork',
+    menuKicker: 'Menu',
+    menuTitle: 'Something to share, something to toast.',
+    menuText: 'Starters, desserts, cocktails, gins and more.',
+    menuCats: { entradas: 'Starters', kids: 'Kids menu', sobremesas: 'Desserts', cocktails: 'Cocktails', gins: 'Gin & Tonic', sangrias: 'Sangria', vinhos: 'Wine', champagne: 'Champagne', espumantes: 'Sparkling', cervejas: 'Beer & Cider', vodkas: 'Vodka', whiskies: 'Whisky', licores: 'Liqueurs & Aperitifs', shots: 'Shots', cafetaria: 'Coffee' },
+    menuNote: 'Prices in euros. Prices may change; please check at the restaurant.',
     revKicker: 'Reviews',
     revTitle: 'What our guests say.',
     revMore: 'Read more reviews on TheFork',
@@ -118,6 +129,124 @@ const T = {
     newTab: '(opens in a new tab)',
   },
 };
+
+type MenuCat = 'entradas' | 'kids' | 'sobremesas' | 'cocktails' | 'gins' | 'sangrias' | 'vinhos' | 'champagne' | 'espumantes' | 'cervejas' | 'vodkas' | 'whiskies' | 'licores' | 'shots' | 'cafetaria';
+type MenuItem = { name: string; price: number; note?: string };
+const SANGRIA_FLAVOURS = 'Maracujá · Maçã verde, gengibre e pepino · Pinacolada · Mojito';
+const MENU: Record<MenuCat, MenuItem[]> = {
+  entradas: [
+    { name: 'Queijo camembert no tachinho c/ tostas', price: 10 },
+    { name: 'Ovos rotos trufados', price: 10.5 },
+    { name: 'Ovos rotos de gambas', price: 12.5 },
+    { name: 'Pão de alho c/ queijo', price: 6 },
+    { name: 'Mil folhas do mar (4 unidades)', price: 10 },
+    { name: 'Pastel de massa tenra Bills (2 unidades)', price: 8, note: 'Recheado com carne black angus, cogumelos e trufa' },
+    { name: 'Alheira crocante em massa filó c/ sweet chilli', price: 8 },
+  ],
+  kids: [
+    { name: 'Hambúrguer + copo de sumo', price: 12, note: 'Hambúrguer, ovo e batata frita · até 12 anos' },
+    { name: 'Filet de frango grelhado + copo de sumo', price: 12, note: 'Bifinho de frango, ovo e batata frita · até 12 anos' },
+  ],
+  sobremesas: [
+    { name: 'Carpaccio de ananás c/ raspa de lima', price: 4.5 },
+    { name: 'Pudim Abade de Priscos c/ gelado de tangerina', price: 6 },
+    { name: 'Tiramisù', price: 7, note: 'Esferas de biscoito champanhe, café e creme tiramisù' },
+    { name: 'Mil-folhas de pistácio c/ coulis de frutos vermelhos', price: 7, note: 'Massa folhada, creme de pistácio e coulis de frutos vermelhos' },
+    { name: 'Petit gâteau de caramelo c/ gelado e crumble', price: 7 },
+    { name: 'Baklava à portuguesa contemporânea', price: 8, note: 'Creme leve à base de especiarias, vinho do Porto, raspa de limão, frutos secos, nozes e pistácio, massa folhada e calda com especiarias' },
+    { name: 'Brownie em fusão', price: 8, note: 'Brownie c/ bola de gelado de baunilha, servido no momento com calda quente de chocolate' },
+    { name: 'Bola de gelado c/ topping', price: 4.5, note: '2 bolas de gelado' },
+  ],
+  cocktails: [
+    { name: 'Caipirinha', price: 6 },
+    { name: 'Caipirinha (sabores)', price: 7 },
+    { name: 'Mojito', price: 6 },
+    { name: 'Mojito (sabores)', price: 7 },
+    { name: 'Aperol Spritz', price: 8 },
+  ],
+  gins: [
+    { name: 'Imperium Gin', price: 9, note: 'Gin premium inspirado na cidade de Braga. Medalha de prata em Londres, medalha de bronze na Ásia' },
+    { name: 'Bulldog', price: 8 },
+    { name: 'Puerto de Indias (Pink)', price: 7 },
+    { name: 'Nordés', price: 9 },
+    { name: "Martin Miller's", price: 9 },
+    { name: "Ferdinand's", price: 10 },
+  ],
+  sangrias: [
+    { name: 'Sangria copo', price: 8 },
+    { name: 'Sangria 1 L', price: 18, note: SANGRIA_FLAVOURS },
+    { name: 'Sangria 2 L', price: 26, note: SANGRIA_FLAVOURS },
+  ],
+  vinhos: [
+    { name: 'Vinho copo', price: 5.5 },
+    { name: 'Maria Bonita Nostalgia Alvarinho', price: 14.9 },
+    { name: 'Hasso Tinto', price: 16.9, note: 'Douro' },
+    { name: 'Hasso Branco', price: 17.9, note: 'Douro' },
+    { name: 'Desconcertante', price: 17.9, note: 'Vinho verde' },
+    { name: 'Mainova Branco', price: 19.9, note: 'Maduro Alentejo' },
+  ],
+  champagne: [
+    { name: "Drappier Carte d'Or", price: 75 },
+    { name: 'Drappier Brut Nature', price: 85 },
+    { name: 'Drappier Blanc de Blancs', price: 90 },
+  ],
+  espumantes: [
+    { name: 'Dalva Brut', price: 18.9 },
+    { name: 'Mimadu Frutos do Bosque', price: 24.9 },
+    { name: 'Mimadu Frutos Tropicais', price: 24.9 },
+    { name: 'Mimadu Frutos Vermelhos', price: 24.9 },
+    { name: 'Mimadu Maracujá', price: 24.9 },
+  ],
+  cervejas: [
+    { name: 'Super Bock pressão 0,20', price: 2 },
+    { name: 'Super Bock pressão 0,50', price: 3.5 },
+    { name: 'Super Bock Stout (pressão)', price: 2.5 },
+    { name: 'Super Bock 1927 Weiss (pressão)', price: 3.5 },
+    { name: 'Grimbergen (pressão)', price: 3.5, note: 'Belga' },
+    { name: 'Panaché', price: 2.3 },
+    { name: 'Panaché caneca', price: 3.7 },
+    { name: 'Diesel', price: 2.3 },
+    { name: 'Tango', price: 2.6 },
+    { name: 'Cerveja c/ Martini', price: 2.5 },
+    { name: 'Somersby', price: 4 },
+  ],
+  vodkas: [
+    { name: 'Khor (serviço)', price: 6 },
+    { name: 'Skyy', price: 8 },
+    { name: 'C/ Red Bull', price: 2.5 },
+  ],
+  whiskies: [
+    { name: 'Bushmills', price: 5 },
+    { name: 'Bushmills 10 anos', price: 7.5 },
+    { name: 'John Barr', price: 5 },
+    { name: 'John Barr Reserve', price: 6 },
+    { name: "Jack Daniel's", price: 6.5 },
+    { name: 'Nikka From the Barrel', price: 10 },
+  ],
+  licores: [
+    { name: 'Amêndoa Amarga', price: 4 },
+    { name: 'Baileys', price: 4 },
+    { name: 'Licor Beirão', price: 4 },
+    { name: 'Licor 43', price: 6 },
+    { name: 'Porto Tónico', price: 5 },
+    { name: 'Martini', price: 5, note: 'Bianco ou rosso' },
+  ],
+  shots: [
+    { name: 'Tequila José Cuervo', price: 3 },
+    { name: 'Tequila Mex (sabores)', price: 3 },
+    { name: 'Tequila 1800 Reposado', price: 5 },
+  ],
+  cafetaria: [
+    { name: 'Café', price: 1.3 },
+    { name: 'Descafeinado', price: 1.4 },
+    { name: 'Abatanado', price: 1.5 },
+    { name: 'Carioca de café', price: 0.9 },
+    { name: 'Carioca de limão pequeno', price: 1 },
+    { name: 'Carioca de limão grande', price: 1.3 },
+  ],
+};
+const MENU_CATS = Object.keys(MENU) as MenuCat[];
+const euro = (n: number) => new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 
 const REVIEWS = [
   { name: 'Diana Peixoto', text: 'Comida muito gostosa, atendimento excelente e uma experiência a repetir.' },
@@ -159,6 +288,7 @@ function App() {
     return navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en';
   });
   const [navOpen, setNavOpen] = useState(false);
+  const [menuCat, setMenuCat] = useState<MenuCat>('entradas');
   const [scrolled, setScrolled] = useState(false);
   const t = T[lang];
   const status = useStatus(lang);
@@ -184,7 +314,7 @@ function App() {
 
   const ext = { target: '_blank', rel: 'noreferrer' } as const;
   const BookButton = ({ className = 'button' }: { className?: string }) =>
-    <a className={className} href={LINKS.thefork} {...ext}>{t.book} <ArrowUpRight size={18} aria-hidden="true"/><span className="sr-only"> {t.newTab}</span></a>;
+    <a className={className} href={LINKS.thefork} {...ext}>{t.book}<span className="sr-only"> {t.newTab}</span></a>;
 
   return <>
     <a className="skip-link" href="#main">{lang === 'pt' ? 'Saltar para o conteúdo' : 'Skip to content'}</a>
@@ -213,9 +343,9 @@ function App() {
             <p className="lead">{t.heroText}</p>
             <div className="hero-actions">
               <BookButton/>
-              <a className="button ghost" href={LINKS.phone}><Phone size={17} aria-hidden="true"/> {t.call} · {PHONE}</a>
+              <a className="button ghost" href={LINKS.phone}> {t.call} · {PHONE}</a>
             </div>
-            <a className="fork-badge" href={LINKS.thefork} {...ext}><span>TheFork</span><ArrowUpRight size={16} aria-hidden="true"/><span className="sr-only"> {t.newTab}</span></a>
+            <a className="fork-badge" href={LINKS.thefork} {...ext}><span>TheFork</span><span className="sr-only"> {t.newTab}</span></a>
           </div>
           <figure className="hero-photo">
             <img src={img('local.webp')} alt={lang === 'pt' ? 'Letreiro néon do Bills Restrobar na sala' : 'The Bills Restrobar neon sign in the dining room'} width="768" height="1024" fetchPriority="high"/>
@@ -236,7 +366,7 @@ function App() {
           <p className="kicker">{t.aboutKicker}</p>
           <h2>{t.aboutTitle}</h2>
           {t.about.map(p => <p key={p.slice(0, 20)}>{p}</p>)}
-          <a className="text-link" href="#highlights">{t.hlKicker} <ArrowUpRight size={18} aria-hidden="true"/></a>
+          <a className="text-link" href="#highlights">{t.hlKicker}</a>
         </div>
       </section>
 
@@ -254,13 +384,45 @@ function App() {
         </div>
       </section>
 
-      <section id="testimonials" className="section reviews">
+      <section id="menu" className="section menu-section">
         <div className="section-head row">
-          <div><p className="kicker">{t.revKicker}</p><h2>{t.revTitle}</h2></div>
-          <a className="text-link" href={LINKS.thefork} {...ext}>{t.revMore} <ArrowUpRight size={18} aria-hidden="true"/><span className="sr-only"> {t.newTab}</span></a>
+          <div><p className="kicker">{t.menuKicker}</p><h2>{t.menuTitle}</h2></div>
+          <p className="menu-intro">{t.menuText}</p>
+        </div>
+        <div className="menu-tabs" role="tablist" aria-label={t.menuKicker} onKeyDown={e => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          const i = MENU_CATS.indexOf(menuCat) + (e.key === 'ArrowRight' ? 1 : -1);
+          const next = MENU_CATS[(i + MENU_CATS.length) % MENU_CATS.length];
+          setMenuCat(next);
+          document.getElementById(`tab-${next}`)?.focus();
+        }}>
+          {MENU_CATS.map(c => <button key={c} id={`tab-${c}`} role="tab" aria-selected={menuCat === c} aria-controls="menu-panel" tabIndex={menuCat === c ? 0 : -1} onClick={() => setMenuCat(c)}>
+            {t.menuCats[c]}<span className="count">{MENU[c].length}</span>
+          </button>)}
+        </div>
+        <div id="menu-panel" role="tabpanel" aria-labelledby={`tab-${menuCat}`} className="menu-panel" lang="pt-PT">
+          <ul className="menu-list">
+            {MENU[menuCat].map(item => <li key={item.name}>
+              <div className="menu-line"><span className="menu-name">{item.name}</span><span className="menu-dots" aria-hidden="true"/><span className="menu-price">{euro(item.price)}</span></div>
+              {item.note && <p className="menu-note">{item.note}</p>}
+            </li>)}
+          </ul>
+        </div>
+        <div className="menu-foot">
+          <p>{t.menuNote}</p>
+        </div>
+      </section>
+
+      <section id="testimonials" className="section reviews" aria-labelledby="reviews-title">
+        <div className="section-head row">
+          <div><p className="kicker">{t.revKicker}</p><h2 id="reviews-title">{t.revTitle}</h2></div>
+          <a className="text-link" href={LINKS.thefork} {...ext}>{t.revMore}<span className="sr-only"> {t.newTab}</span></a>
         </div>
         <div className="review-grid">
-          {REVIEWS.map(r => <figure className="review" key={r.name}>
+          {REVIEWS.map((r, index) => <figure className={index === 0 ? 'review review-featured' : 'review'} key={r.name}>
+            <div className="review-rating" role="img" aria-label={t.stars}>
+              {[0, 1, 2, 3, 4].map(star => <Star key={star} size={15} fill="currentColor" strokeWidth={1.5} aria-hidden="true"/>)}
+            </div>
             <blockquote lang="pt-PT">“{r.text}”</blockquote>
             <figcaption>{r.name}</figcaption>
           </figure>)}
@@ -272,11 +434,11 @@ function App() {
           <p className="kicker">{t.visitKicker}</p>
           <h2>{t.visitTitle}</h2>
           <p>{t.visitText}</p>
-          <div className="hero-actions"><BookButton/><a className="button ghost" href={LINKS.phone}><Phone size={17} aria-hidden="true"/> {PHONE}</a></div>
+          <div className="hero-actions"><BookButton/><a className="button ghost" href={LINKS.phone}> {PHONE}</a></div>
         </div>
 
         <div className="visit-card hours">
-          <h3><Clock size={20} aria-hidden="true"/>{t.hoursTitle}</h3>
+          <h3>{t.hoursTitle}</h3>
           <p className={status.open ? 'status open' : 'status'}><span className="dot" aria-hidden="true"/>{status.label}</p>
           <table>
             <tbody>
@@ -289,10 +451,10 @@ function App() {
         </div>
 
         <div className="visit-card contact">
-          <h3><MapPin size={20} aria-hidden="true"/>{t.where}</h3>
+          <h3>{t.where}</h3>
           <address>{ADDRESS[0]}<br/>{ADDRESS[1]}</address>
-          <a className="text-link" href={LINKS.maps} {...ext}>{t.directions} <ArrowUpRight size={18} aria-hidden="true"/><span className="sr-only"> {t.newTab}</span></a>
-          <h3 className="contact-title"><Phone size={20} aria-hidden="true"/>{t.contact}</h3>
+          <a className="text-link" href={LINKS.maps} {...ext}>{t.directions}<span className="sr-only"> {t.newTab}</span></a>
+          <h3 className="contact-title">{t.contact}</h3>
           <ul className="contact-list">
             <li><a href={LINKS.phone}>{PHONE}</a></li>
             <li><a href={LINKS.instagram} {...ext}><Instagram size={17} aria-hidden="true"/>@billsrestrobar</a></li>
@@ -313,7 +475,7 @@ function App() {
         <div className="socials">
           <a href={LINKS.instagram} {...ext} aria-label="Instagram"><Instagram size={20}/></a>
           <a href={LINKS.facebook} {...ext} aria-label="Facebook"><Facebook size={20}/></a>
-          <a href="#home" aria-label={t.top}><ArrowUp size={20}/></a>
+          <a href="#home">{t.top}</a>
         </div>
         <span className="copy">© {new Date().getFullYear()} Bills Restrobar. {t.rights}</span>
       </div>
