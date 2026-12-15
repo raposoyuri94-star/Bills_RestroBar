@@ -55,10 +55,12 @@ const T = {
     rice: { tag: 'Especialidade da casa', name: 'Arroz Caramelizado', text: 'O nosso famoso arroz caramelizado é uma das especialidades mais pedidas. Ingredientes selecionados e um toque especial do chef, servido com carne no ponto.' },
     gin: { tag: 'Criação exclusiva', name: 'Imperium Gin', text: 'Um gin premium criado pelo fundador do Bills Restrobar. Destilado com botânicos de excelência para uma experiência fresca e única, ideal para começar a noite ou acompanhar os nossos pratos.' },
     seeFork: 'Ver no TheFork',
+    galleryKicker: 'Da nossa cozinha',
+    galleryTitle: 'Feito para partilhar.',
     menuKicker: 'Menu',
     menuTitle: 'Para petiscar e brindar.',
-    menuText: 'Entradas, sobremesas, cocktails, gins e muito mais.',
-    menuCats: { entradas: 'Entradas', kids: 'Menu kids', sobremesas: 'Sobremesas', cocktails: 'Cocktails', gins: 'Gin Tónico', sangrias: 'Sangrias', vinhos: 'Vinhos', champagne: 'Champagne', espumantes: 'Espumantes', cervejas: 'Cervejas & Sidras', vodkas: 'Vodka', whiskies: 'Whisky', licores: 'Licores & Aperitivos', shots: 'Shots', cafetaria: 'Cafetaria' },
+    menuText: 'Entradas, carnes, peixe, sobremesas, cocktails, gins e muito mais.',
+    menuCats: { entradas: 'Entradas', carnes: 'Carnes & Peixe', kids: 'Menu kids', sobremesas: 'Sobremesas', cocktails: 'Cocktails', gins: 'Gin Tónico', sangrias: 'Sangrias', vinhos: 'Vinhos', champagne: 'Champagne', espumantes: 'Espumantes', cervejas: 'Cervejas & Sidras', vodkas: 'Vodka', whiskies: 'Whisky', licores: 'Licores & Aperitivos', shots: 'Shots', cafetaria: 'Cafetaria' },
     menuNote: 'Preços em euros. Os preços podem ser alterados; confirme no restaurante.',
     revKicker: 'Testemunhos',
     revTitle: 'O que dizem de nós.',
@@ -103,10 +105,12 @@ const T = {
     rice: { tag: 'House speciality', name: 'Caramelised Rice', text: 'Our famous caramelised rice is one of the most-ordered specialities. Selected ingredients and a special touch from the chef, served with perfectly cooked meat.' },
     gin: { tag: 'Exclusive creation', name: 'Imperium Gin', text: 'A premium gin created by the founder of Bills Restrobar. Distilled with top botanicals for a fresh, unique experience: perfect to start the night or to pair with our dishes.' },
     seeFork: 'See on TheFork',
+    galleryKicker: 'From our kitchen',
+    galleryTitle: 'Made for sharing.',
     menuKicker: 'Menu',
     menuTitle: 'Something to share, something to toast.',
-    menuText: 'Starters, desserts, cocktails, gins and more.',
-    menuCats: { entradas: 'Starters', kids: 'Kids menu', sobremesas: 'Desserts', cocktails: 'Cocktails', gins: 'Gin & Tonic', sangrias: 'Sangria', vinhos: 'Wine', champagne: 'Champagne', espumantes: 'Sparkling', cervejas: 'Beer & Cider', vodkas: 'Vodka', whiskies: 'Whisky', licores: 'Liqueurs & Aperitifs', shots: 'Shots', cafetaria: 'Coffee' },
+    menuText: 'Starters, meat, fish, desserts, cocktails, gins and more.',
+    menuCats: { entradas: 'Starters', carnes: 'Meat & Fish', kids: 'Kids menu', sobremesas: 'Desserts', cocktails: 'Cocktails', gins: 'Gin & Tonic', sangrias: 'Sangria', vinhos: 'Wine', champagne: 'Champagne', espumantes: 'Sparkling', cervejas: 'Beer & Cider', vodkas: 'Vodka', whiskies: 'Whisky', licores: 'Liqueurs & Aperitifs', shots: 'Shots', cafetaria: 'Coffee' },
     menuNote: 'Prices in euros. Prices may change; please check at the restaurant.',
     revKicker: 'Reviews',
     revTitle: 'What our guests say.',
@@ -130,7 +134,7 @@ const T = {
   },
 };
 
-type MenuCat = 'entradas' | 'kids' | 'sobremesas' | 'cocktails' | 'gins' | 'sangrias' | 'vinhos' | 'champagne' | 'espumantes' | 'cervejas' | 'vodkas' | 'whiskies' | 'licores' | 'shots' | 'cafetaria';
+type MenuCat = 'entradas' | 'carnes' | 'kids' | 'sobremesas' | 'cocktails' | 'gins' | 'sangrias' | 'vinhos' | 'champagne' | 'espumantes' | 'cervejas' | 'vodkas' | 'whiskies' | 'licores' | 'shots' | 'cafetaria';
 type MenuItem = { name: string; price: number; note?: string };
 const SANGRIA_FLAVOURS = 'Maracujá · Maçã verde, gengibre e pepino · Pinacolada · Mojito';
 const MENU: Record<MenuCat, MenuItem[]> = {
@@ -142,6 +146,23 @@ const MENU: Record<MenuCat, MenuItem[]> = {
     { name: 'Mil folhas do mar (4 unidades)', price: 10 },
     { name: 'Pastel de massa tenra Bills (2 unidades)', price: 8, note: 'Recheado com carne black angus, cogumelos e trufa' },
     { name: 'Alheira crocante em massa filó c/ sweet chilli', price: 8 },
+  ],
+  carnes: [
+    { name: 'Arroz de forno caramelizado c/ T-bone ou Tomahawk', price: 68.9, note: '2 pessoas' },
+    { name: 'Arroz caramelizado c/ entrecote e picanha', price: 64.9, note: '2 pessoas' },
+    { name: 'Arroz de forno caramelizado c/ entrecote angus ou picanha angus', price: 59.9, note: '2 pessoas' },
+    { name: 'Arroz de forno caramelizado c/ polvo e gambas', price: 62.9, note: '2 pessoas' },
+    { name: 'Tomahawk (2 pax)', price: 63.9, note: 'Batata frita incluída' },
+    { name: 'T-bone (2 pax)', price: 63.9, note: 'Inclui batata frita' },
+    { name: 'Tábua Angus (2 pax)', price: 62.9, note: 'Picanha angus 200 g, alcatra angus 200 g e entrecote angus 200 g. Acompanhamento: ovos rotos trufados ou ovos rotos de gambas' },
+    { name: 'Entrecote (2 pax)', price: 44.9, note: 'Acompanha batata frita' },
+    { name: 'Picanha Angus (2 pax)', price: 44.9, note: 'Inclui batata frita' },
+    { name: 'Picanha (1 pax)', price: 26.9, note: 'Acompanha batata frita e arroz caldoso de chouriça moura' },
+    { name: 'Entrecote black angus (1 pax)', price: 26.9, note: 'Acompanha batata frita e arroz caldoso de chouriça moura' },
+    { name: 'Entrecote laminado c/ mil-folhas de batata e espuma fonduta de queijos', price: 26.9 },
+    { name: 'Naco de alcatra laminado c/ risotto de cogumelos', price: 21.9 },
+    { name: 'Risotto de alho francês c/ gambas salteadas (1 pessoa)', price: 21.9 },
+    { name: 'Linguine de gambas ao molho de limão siciliano', price: 19.9, note: 'Camarão salteado na manteiga c/ sumo de limão siciliano, tomate cherry confitado e óleo de manjericão' },
   ],
   kids: [
     { name: 'Hambúrguer + copo de sumo', price: 12, note: 'Hambúrguer, ovo e batata frita · até 12 anos' },
@@ -247,6 +268,15 @@ const MENU: Record<MenuCat, MenuItem[]> = {
 };
 const MENU_CATS = Object.keys(MENU) as MenuCat[];
 const euro = (n: number) => new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+
+const GALLERY: { file: string; pt: string; en: string }[] = [
+  { file: 'carne-laminada', pt: 'Carne angus laminada', en: 'Sliced angus beef' },
+  { file: 'alheira-crocante', pt: 'Alheira crocante em massa filó c/ sweet chilli', en: 'Crispy alheira in filo with sweet chilli' },
+  { file: 'massa-cogumelos', pt: 'Massa cremosa com cogumelos', en: 'Creamy pasta with mushrooms' },
+  { file: 'camembert-framboesa', pt: 'Queijo camembert c/ tostas', en: 'Baked camembert with toast' },
+  { file: 'petit-gateau-caramelo', pt: 'Petit gâteau de caramelo c/ gelado e crumble', en: 'Caramel petit gâteau with ice cream and crumble' },
+  { file: 'pudim-abade-priscos', pt: 'Pudim Abade de Priscos c/ gelado de tangerina', en: 'Abade de Priscos pudding with tangerine ice cream' },
+];
 
 const REVIEWS = [
   { name: 'Diana Peixoto', text: 'Comida muito gostosa, atendimento excelente e uma experiência a repetir.' },
@@ -381,6 +411,19 @@ function App() {
               <div className="feature-image"><img src={img(file)} alt={item.name} loading="lazy" width={size} height={size}/><span className="tag">{item.tag}</span></div>
               <div className="feature-body"><h3>{item.name}</h3><p>{item.text}</p></div>
             </article>)}
+        </div>
+      </section>
+
+      <section className="section gallery" aria-labelledby="gallery-title">
+        <div className="section-head">
+          <p className="kicker">{t.galleryKicker}</p>
+          <h2 id="gallery-title">{t.galleryTitle}</h2>
+        </div>
+        <div className="gallery-grid">
+          {GALLERY.map(g => <figure key={g.file} className="gallery-item">
+            <img src={`/images/${g.file}.webp`} alt={g[lang]} loading="lazy" decoding="async"/>
+            <figcaption>{g[lang]}</figcaption>
+          </figure>)}
         </div>
       </section>
 
