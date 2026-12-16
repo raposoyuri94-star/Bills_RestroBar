@@ -3,8 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { Menu, X, Instagram, Facebook, Star } from 'lucide-react';
 import './styles.css';
 import './reviews.css';
+import './menu.css';
+import { menuName, menuNote } from './menu-translations';
 
-const img = (file: string) => `https://bills-restrobar.netlify.app/assets/img/${encodeURIComponent(file)}`;
+const img = (file: string) => `/images/${encodeURIComponent(file)}`;
 
 const LINKS = {
   thefork: 'https://www.thefork.pt/restaurante/bill-s-restrobar-r826589',
@@ -38,28 +40,35 @@ const T = {
     openMenu: 'Abrir menu', closeMenu: 'Fechar menu',
     kicker: 'Restaurante e Bar em Braga',
     heroTitle: ['Boa comida.', 'Noites para repetir.'],
-    heroText: 'Um espaço temático e acolhedor, pratos feitos com ingredientes de qualidade e um gin com assinatura da casa. Venha jantar, fique para mais um copo.',
+    heroText: 'Arroz caramelizado para dois, carne Angus e um Imperium Gin para começar. Estamos na Rua Cónego Rafael Álvares da Costa, em Braga.',
     call: 'Ligar',
     fork: 'Recomendado no TheFork',
     values: ['Ambiente temático e acolhedor', 'Ingredientes de qualidade', 'Gin exclusivo da casa'],
     aboutKicker: 'Sobre nós',
-    aboutTitle: 'A gastronomia é uma arte. Nós servimo-la à mesa.',
+    aboutTitle: 'Arroz no forno. Braga à mesa.',
     about: [
-      'No Bills Restrobar, cada refeição é pensada para se tornar um momento inesquecível. Recebemos cada cliente como se fosse da casa, num ambiente temático onde a comida, a bebida e a companhia têm o mesmo protagonismo.',
-      'Trabalhamos com ingredientes de alta qualidade e damos atenção a cada detalhe de cada prato, porque a sua satisfação é o que nos move.',
+      'Na nossa sala, o néon do Bills acompanha mesas com arroz caramelizado acabado de sair do forno. Pode pedi-lo com T-bone, tomahawk, entrecote, picanha ou polvo e gambas. As doses são para dois, por isso escolha quem traz consigo.',
+      'No bar, o Imperium Gin é uma criação do fundador do Bills. Junte-lhe umas entradas para partilhar, escolha o prato e deixe a sobremesa para depois. Encontramo-nos em Braga, na Rua Cónego Rafael Álvares da Costa.',
     ],
     aboutCaption: 'O nosso espaço',
     chefCaption: 'Carne selecionada, preparada com cuidado',
     hlKicker: 'Sugestões da casa',
     hlTitle: 'Os favoritos de quem nos visita.',
-    rice: { tag: 'Especialidade da casa', name: 'Arroz Caramelizado', text: 'O nosso famoso arroz caramelizado é uma das especialidades mais pedidas. Ingredientes selecionados e um toque especial do chef, servido com carne no ponto.' },
-    gin: { tag: 'Criação exclusiva', name: 'Imperium Gin', text: 'Um gin premium criado pelo fundador do Bills Restrobar. Destilado com botânicos de excelência para uma experiência fresca e única, ideal para começar a noite ou acompanhar os nossos pratos.' },
+    rice: { tag: 'Para dois', name: 'Arroz Caramelizado', text: 'Arroz de forno caramelizado para partilhar. Escolha T-bone, tomahawk, carne Angus ou a versão com polvo e gambas. Consulte as combinações e os preços no menu.' },
+    gin: { tag: 'Da casa', name: 'Imperium Gin', text: 'Criado pelo fundador do Bills e inspirado em Braga. Encontra-o no nosso menu de gin tónico, ao lado de outras referências do bar.' },
     seeFork: 'Ver no TheFork',
+    galleryKicker: 'Da nossa cozinha',
+    galleryTitle: 'Feito para partilhar.',
     menuKicker: 'Menu',
-    menuTitle: 'Para petiscar e brindar.',
-    menuText: 'Entradas, sobremesas, cocktails, gins e muito mais.',
-    menuCats: { entradas: 'Entradas', kids: 'Menu kids', sobremesas: 'Sobremesas', cocktails: 'Cocktails', gins: 'Gin Tónico', sangrias: 'Sangrias', vinhos: 'Vinhos', champagne: 'Champagne', espumantes: 'Espumantes', cervejas: 'Cervejas & Sidras', vodkas: 'Vodka', whiskies: 'Whisky', licores: 'Licores & Aperitivos', shots: 'Shots', cafetaria: 'Cafetaria' },
+    menuTitle: 'Da cozinha ao bar.',
+    menuText: 'Entradas, carnes, peixe, sobremesas, cocktails, gins e muito mais.',
+    menuCats: { entradas: 'Entradas', carnes: 'Carnes & Peixe', kids: 'Menu kids', sobremesas: 'Sobremesas', cocktails: 'Cocktails', gins: 'Gin Tónico', sangrias: 'Sangrias', vinhos: 'Vinhos', champagne: 'Champagne', espumantes: 'Espumantes', cervejas: 'Cervejas & Sidras', vodkas: 'Vodka', whiskies: 'Whisky', licores: 'Licores & Aperitivos', shots: 'Shots', cafetaria: 'Cafetaria' },
     menuNote: 'Preços em euros. Os preços podem ser alterados; confirme no restaurante.',
+    menuGroups: { food: 'Comida', cocktails: 'Cocktails e gin', wines: 'Vinhos e espumantes', spirits: 'Cervejas e destilados', coffee: 'Cafetaria' },
+    categoryLabel: 'Escolha uma categoria',
+    dietaryTitle: 'Alergias ou preferências alimentares?',
+    dietaryText: 'Antes de pedir, fale com a nossa equipa sobre alergias, intolerâncias ou opções vegetarianas. Confirme os ingredientes e a preparação de cada prato diretamente com o restaurante.',
+    dietaryContact: 'Falar com a equipa',
     revKicker: 'Testemunhos',
     revTitle: 'O que dizem de nós.',
     revMore: 'Ler mais avaliações no TheFork',
@@ -86,28 +95,35 @@ const T = {
     openMenu: 'Open menu', closeMenu: 'Close menu',
     kicker: 'Restaurant & bar in Braga',
     heroTitle: ['Great food.', 'Nights worth repeating.'],
-    heroText: 'A themed, welcoming space, dishes made with quality ingredients and a gin with the house signature. Come for dinner, stay for one more round.',
+    heroText: 'Caramelised rice for two, Angus beef and an Imperium Gin to start. Find us on Rua Cónego Rafael Álvares da Costa in Braga.',
     call: 'Call us',
     fork: 'Recommended on TheFork',
     values: ['Themed, welcoming atmosphere', 'Quality ingredients', 'Exclusive house gin'],
     aboutKicker: 'About us',
-    aboutTitle: 'Food is an art. We serve it at the table.',
+    aboutTitle: 'Oven-baked rice. A table in Braga.',
     about: [
-      'At Bills Restrobar, every meal is meant to become an unforgettable moment. We welcome every guest like one of our own, in a themed setting where the food, the drinks and the company share the spotlight.',
-      'We work with high-quality ingredients and pay attention to every detail of every dish, because your satisfaction is what drives us.',
+      'Under the Bills neon sign, caramelised rice arrives straight from the oven. Order it with T-bone, tomahawk, rib-eye, picanha, or octopus and prawns. Each portion serves two, so choose who you’re bringing.',
+      'At the bar, Imperium Gin is a creation of the Bills founder. Start with a few dishes to share, choose your main and leave dessert for later. You’ll find us on Rua Cónego Rafael Álvares da Costa in Braga.',
     ],
     aboutCaption: 'Our space',
     chefCaption: 'Selected cuts, prepared with care',
     hlKicker: 'House suggestions',
     hlTitle: 'Our guests’ favourites.',
-    rice: { tag: 'House speciality', name: 'Caramelised Rice', text: 'Our famous caramelised rice is one of the most-ordered specialities. Selected ingredients and a special touch from the chef, served with perfectly cooked meat.' },
-    gin: { tag: 'Exclusive creation', name: 'Imperium Gin', text: 'A premium gin created by the founder of Bills Restrobar. Distilled with top botanicals for a fresh, unique experience: perfect to start the night or to pair with our dishes.' },
+    rice: { tag: 'For two', name: 'Caramelised Rice', text: 'Caramelised oven-baked rice to share. Choose T-bone, tomahawk, Angus beef, or octopus and prawns. See the menu for combinations and prices.' },
+    gin: { tag: 'From our bar', name: 'Imperium Gin', text: 'Created by the Bills founder and inspired by Braga. Find it on our gin and tonic menu alongside the other bottles behind the bar.' },
     seeFork: 'See on TheFork',
+    galleryKicker: 'From our kitchen',
+    galleryTitle: 'Made for sharing.',
     menuKicker: 'Menu',
-    menuTitle: 'Something to share, something to toast.',
-    menuText: 'Starters, desserts, cocktails, gins and more.',
-    menuCats: { entradas: 'Starters', kids: 'Kids menu', sobremesas: 'Desserts', cocktails: 'Cocktails', gins: 'Gin & Tonic', sangrias: 'Sangria', vinhos: 'Wine', champagne: 'Champagne', espumantes: 'Sparkling', cervejas: 'Beer & Cider', vodkas: 'Vodka', whiskies: 'Whisky', licores: 'Liqueurs & Aperitifs', shots: 'Shots', cafetaria: 'Coffee' },
+    menuTitle: 'From the kitchen to the bar.',
+    menuText: 'Starters, meat, fish, desserts, cocktails, gins and more.',
+    menuCats: { entradas: 'Starters', carnes: 'Meat & Fish', kids: 'Kids menu', sobremesas: 'Desserts', cocktails: 'Cocktails', gins: 'Gin & Tonic', sangrias: 'Sangria', vinhos: 'Wine', champagne: 'Champagne', espumantes: 'Sparkling', cervejas: 'Beer & Cider', vodkas: 'Vodka', whiskies: 'Whisky', licores: 'Liqueurs & Aperitifs', shots: 'Shots', cafetaria: 'Coffee' },
     menuNote: 'Prices in euros. Prices may change; please check at the restaurant.',
+    menuGroups: { food: 'Food', cocktails: 'Cocktails & gin', wines: 'Wine & sparkling', spirits: 'Beer & spirits', coffee: 'Coffee' },
+    categoryLabel: 'Choose a category',
+    dietaryTitle: 'Allergies or dietary preferences?',
+    dietaryText: 'Before ordering, speak to our team about allergies, intolerances or vegetarian options. Check the ingredients and preparation of each dish directly with the restaurant.',
+    dietaryContact: 'Speak to the team',
     revKicker: 'Reviews',
     revTitle: 'What our guests say.',
     revMore: 'Read more reviews on TheFork',
@@ -130,7 +146,7 @@ const T = {
   },
 };
 
-type MenuCat = 'entradas' | 'kids' | 'sobremesas' | 'cocktails' | 'gins' | 'sangrias' | 'vinhos' | 'champagne' | 'espumantes' | 'cervejas' | 'vodkas' | 'whiskies' | 'licores' | 'shots' | 'cafetaria';
+type MenuCat = 'entradas' | 'carnes' | 'kids' | 'sobremesas' | 'cocktails' | 'gins' | 'sangrias' | 'vinhos' | 'champagne' | 'espumantes' | 'cervejas' | 'vodkas' | 'whiskies' | 'licores' | 'shots' | 'cafetaria';
 type MenuItem = { name: string; price: number; note?: string };
 const SANGRIA_FLAVOURS = 'Maracujá · Maçã verde, gengibre e pepino · Pinacolada · Mojito';
 const MENU: Record<MenuCat, MenuItem[]> = {
@@ -142,6 +158,23 @@ const MENU: Record<MenuCat, MenuItem[]> = {
     { name: 'Mil folhas do mar (4 unidades)', price: 10 },
     { name: 'Pastel de massa tenra Bills (2 unidades)', price: 8, note: 'Recheado com carne black angus, cogumelos e trufa' },
     { name: 'Alheira crocante em massa filó c/ sweet chilli', price: 8 },
+  ],
+  carnes: [
+    { name: 'Arroz de forno caramelizado c/ T-bone ou Tomahawk', price: 68.9, note: '2 pessoas' },
+    { name: 'Arroz caramelizado c/ entrecote e picanha', price: 64.9, note: '2 pessoas' },
+    { name: 'Arroz de forno caramelizado c/ entrecote angus ou picanha angus', price: 59.9, note: '2 pessoas' },
+    { name: 'Arroz de forno caramelizado c/ polvo e gambas', price: 62.9, note: '2 pessoas' },
+    { name: 'Tomahawk (2 pax)', price: 63.9, note: 'Batata frita incluída' },
+    { name: 'T-bone (2 pax)', price: 63.9, note: 'Inclui batata frita' },
+    { name: 'Tábua Angus (2 pax)', price: 62.9, note: 'Picanha angus 200 g, alcatra angus 200 g e entrecote angus 200 g. Acompanhamento: ovos rotos trufados ou ovos rotos de gambas' },
+    { name: 'Entrecote (2 pax)', price: 44.9, note: 'Acompanha batata frita' },
+    { name: 'Picanha Angus (2 pax)', price: 44.9, note: 'Inclui batata frita' },
+    { name: 'Picanha (1 pax)', price: 26.9, note: 'Acompanha batata frita e arroz caldoso de chouriça moura' },
+    { name: 'Entrecote black angus (1 pax)', price: 26.9, note: 'Acompanha batata frita e arroz caldoso de chouriça moura' },
+    { name: 'Entrecote laminado c/ mil-folhas de batata e espuma fonduta de queijos', price: 26.9 },
+    { name: 'Naco de alcatra laminado c/ risotto de cogumelos', price: 21.9 },
+    { name: 'Risotto de alho francês c/ gambas salteadas (1 pessoa)', price: 21.9 },
+    { name: 'Linguine de gambas ao molho de limão siciliano', price: 19.9, note: 'Camarão salteado na manteiga c/ sumo de limão siciliano, tomate cherry confitado e óleo de manjericão' },
   ],
   kids: [
     { name: 'Hambúrguer + copo de sumo', price: 12, note: 'Hambúrguer, ovo e batata frita · até 12 anos' },
@@ -245,8 +278,24 @@ const MENU: Record<MenuCat, MenuItem[]> = {
     { name: 'Carioca de limão grande', price: 1.3 },
   ],
 };
-const MENU_CATS = Object.keys(MENU) as MenuCat[];
+const MENU_GROUPS = {
+  food: ['entradas', 'carnes', 'kids', 'sobremesas'],
+  cocktails: ['cocktails', 'gins', 'sangrias'],
+  wines: ['vinhos', 'champagne', 'espumantes'],
+  spirits: ['cervejas', 'vodkas', 'whiskies', 'licores', 'shots'],
+  coffee: ['cafetaria'],
+} satisfies Record<string, MenuCat[]>;
+type MenuGroup = keyof typeof MENU_GROUPS;
 const euro = (n: number) => new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+
+const GALLERY: { file: string; pt: string; en: string }[] = [
+  { file: 'carne-laminada', pt: 'Carne angus laminada', en: 'Sliced angus beef' },
+  { file: 'alheira-crocante', pt: 'Alheira crocante em massa filó c/ sweet chilli', en: 'Crispy alheira in filo with sweet chilli' },
+  { file: 'massa-cogumelos', pt: 'Massa cremosa com cogumelos', en: 'Creamy pasta with mushrooms' },
+  { file: 'camembert-framboesa', pt: 'Queijo camembert c/ tostas', en: 'Baked camembert with toast' },
+  { file: 'petit-gateau-caramelo', pt: 'Petit gâteau de caramelo c/ gelado e crumble', en: 'Caramel petit gâteau with ice cream and crumble' },
+  { file: 'pudim-abade-priscos', pt: 'Pudim Abade de Priscos c/ gelado de tangerina', en: 'Abade de Priscos pudding with tangerine ice cream' },
+];
 
 const REVIEWS = [
   { name: 'Diana Peixoto', text: 'Comida muito gostosa, atendimento excelente e uma experiência a repetir.' },
@@ -289,9 +338,19 @@ function App() {
   });
   const [navOpen, setNavOpen] = useState(false);
   const [menuCat, setMenuCat] = useState<MenuCat>('entradas');
+  const [menuGroup, setMenuGroup] = useState<MenuGroup>('food');
   const [scrolled, setScrolled] = useState(false);
   const t = T[lang];
   const status = useStatus(lang);
+  const visibleCategories: MenuCat[] = MENU_GROUPS[menuGroup];
+
+  const selectCategory = (category: MenuCat) => {
+    setMenuCat(category);
+    requestAnimationFrame(() => {
+      const tab = document.getElementById(`tab-${category}`);
+      tab?.focus({ preventScroll: true });
+    });
+  };
 
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
@@ -384,33 +443,66 @@ function App() {
         </div>
       </section>
 
+      <section className="section gallery" aria-labelledby="gallery-title">
+        <div className="section-head">
+          <p className="kicker">{t.galleryKicker}</p>
+          <h2 id="gallery-title">{t.galleryTitle}</h2>
+        </div>
+        <div className="gallery-grid">
+          {GALLERY.map(g => <figure key={g.file} className="gallery-item">
+            <img src={`/images/${g.file}.webp`} alt={g[lang]} loading="lazy" decoding="async"/>
+            <figcaption>{g[lang]}</figcaption>
+          </figure>)}
+        </div>
+      </section>
+
       <section id="menu" className="section menu-section">
         <div className="section-head row">
           <div><p className="kicker">{t.menuKicker}</p><h2>{t.menuTitle}</h2></div>
           <p className="menu-intro">{t.menuText}</p>
         </div>
-        <div className="menu-tabs" role="tablist" aria-label={t.menuKicker} onKeyDown={e => {
-          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-          const i = MENU_CATS.indexOf(menuCat) + (e.key === 'ArrowRight' ? 1 : -1);
-          const next = MENU_CATS[(i + MENU_CATS.length) % MENU_CATS.length];
-          setMenuCat(next);
-          document.getElementById(`tab-${next}`)?.focus();
+        <div className="menu-groups" role="group" aria-label={t.menuKicker}>
+          {(Object.keys(MENU_GROUPS) as MenuGroup[]).map(group => <button key={group} aria-pressed={menuGroup === group} onClick={() => {
+            setMenuGroup(group);
+            setMenuCat(MENU_GROUPS[group][0]);
+          }}>{t.menuGroups[group]}</button>)}
+        </div>
+        <label className="menu-mobile-category">
+          {t.categoryLabel}
+          <select value={menuCat} aria-controls="menu-panel" onChange={e => setMenuCat(e.target.value as MenuCat)}>
+            {visibleCategories.map(category => <option key={category} value={category}>{t.menuCats[category]}</option>)}
+          </select>
+        </label>
+        <div className="menu-tabs" role="tablist" aria-label={t.menuGroups[menuGroup]} onKeyDown={e => {
+          if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+          e.preventDefault();
+          const i = visibleCategories.indexOf(menuCat) + (e.key === 'ArrowRight' ? 1 : -1);
+          const next = e.key === 'Home' ? visibleCategories[0]
+            : e.key === 'End' ? visibleCategories[visibleCategories.length - 1]
+            : visibleCategories[(i + visibleCategories.length) % visibleCategories.length];
+          selectCategory(next);
         }}>
-          {MENU_CATS.map(c => <button key={c} id={`tab-${c}`} role="tab" aria-selected={menuCat === c} aria-controls="menu-panel" tabIndex={menuCat === c ? 0 : -1} onClick={() => setMenuCat(c)}>
+          {visibleCategories.map(c => <button key={c} id={`tab-${c}`} role="tab" aria-selected={menuCat === c} aria-controls="menu-panel" tabIndex={menuCat === c ? 0 : -1} onClick={() => setMenuCat(c)}>
             {t.menuCats[c]}<span className="count">{MENU[c].length}</span>
           </button>)}
         </div>
-        <div id="menu-panel" role="tabpanel" aria-labelledby={`tab-${menuCat}`} className="menu-panel" lang="pt-PT">
+        <div id="menu-panel" role="tabpanel" aria-labelledby="menu-panel-title" className="menu-panel" lang={lang === 'pt' ? 'pt-PT' : 'en'}>
+          <h3 id="menu-panel-title" className="menu-panel-title">{t.menuCats[menuCat]}</h3>
           <ul className="menu-list">
             {MENU[menuCat].map(item => <li key={item.name}>
-              <div className="menu-line"><span className="menu-name">{item.name}</span><span className="menu-dots" aria-hidden="true"/><span className="menu-price">{euro(item.price)}</span></div>
-              {item.note && <p className="menu-note">{item.note}</p>}
+              <div className="menu-line"><span className="menu-name">{menuName(item.name, lang)}</span><span className="menu-dots" aria-hidden="true"/><span className="menu-price">{euro(item.price)}</span></div>
+              {item.note && <p className="menu-note">{menuNote(item.note, lang)}</p>}
             </li>)}
           </ul>
         </div>
         <div className="menu-foot">
           <p>{t.menuNote}</p>
         </div>
+        <aside className="menu-dietary" aria-labelledby="dietary-title">
+          <h3 id="dietary-title">{t.dietaryTitle}</h3>
+          <p>{t.dietaryText}</p>
+          <a href={LINKS.phone}>{t.dietaryContact}: {PHONE}</a>
+        </aside>
       </section>
 
       <section id="testimonials" className="section reviews" aria-labelledby="reviews-title">
